@@ -137,7 +137,11 @@ cycle counter, and only then turned into the patch.
 - **Linux kernel Qualcomm clock drivers**: the IPQ53xx APSS clock notifier
   and the Stromer Plus PLL sequence, which the patches reuse for IPQ50xx.
 - **kuncy7** ([openwrt-nss-edma](https://github.com/kuncy7/openwrt-nss-edma)):
-  their fork independently enables the same APSS clock notifier for IPQ50xx.
+  **found and fixed the same PLL problem first** (2026-12-03, on a GL-B3000):
+  patches 0973 (CPU detour through GPLL0) and 0975 (PLL relock with the
+  Stromer Plus sequence) in their fork. Our 0999/1001 do the same for the
+  MR80X v2; we reached it on our own and noticed their 0975 only after
+  publishing.
 - **Gameplayer-1-8** ([openwrt_mrx80_v2](https://github.com/Gameplayer-1-8/openwrt_mrx80_v2)):
   earlier community MR80X v2 port, used as a reference.
 - **EEMBC**: CoreMark.
@@ -279,7 +283,11 @@ dopiero potem zamieniliśmy w łatkę.
 - **Sterowniki zegarów Qualcomm w jądrze Linux**: notifier APSS z IPQ53xx i
   sekwencja PLL Stromer Plus, które łatki wykorzystują dla IPQ50xx.
 - **kuncy7** ([openwrt-nss-edma](https://github.com/kuncy7/openwrt-nss-edma)):
-  ich fork niezależnie włącza ten sam notifier APSS dla IPQ50xx.
+  **pierwszy znalazł i naprawił ten sam problem z PLL** (2026-12-03, na
+  GL-B3000): łatki 0973 (objazd CPU przez GPLL0) i 0975 (ponowne zestrojenie
+  PLL sekwencją Stromer Plus) w jego forku. Nasze 0999/1001 robią to samo dla
+  MR80X v2; doszliśmy do tego sami, a jego 0975 zauważyliśmy dopiero po
+  publikacji.
 - **Gameplayer-1-8** ([openwrt_mrx80_v2](https://github.com/Gameplayer-1-8/openwrt_mrx80_v2)):
   wcześniejszy społecznościowy port MR80X v2, używany jako punkt odniesienia.
 - **EEMBC**: CoreMark.
