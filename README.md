@@ -38,8 +38,11 @@ Linux reports. CoreMark (EEMBC, 2 threads, gcc 15.3 `-O2 -mcpu=cortex-a53`).
 - The temperature barely changes.
 - 1104–1512 MHz passed a short stress test on both cores, with checksum
   verification and no errors.
-- **Long-term stability is not proven yet.** If you want a safety margin,
-  use 1392 MHz.
+- 1512 MHz: 10 min of CoreMark (26 runs, 0 errors, 43–45 °C) and a 5 min
+  `mr80x-oc test` through the kernel (0 errors, 46 °C).
+- **Tested on one unit only.** During the first test of the image, one
+  switch to 1512 MHz hung the router; it did not happen again in later
+  tries. If you want a safety margin, use 1392 MHz.
 
 ### Option 1: try it without building (ready image)
 
@@ -121,8 +124,8 @@ cycle counter, and only then turned into the patch.
 |---|---|
 | PLL sequence and all clocks 1104–1512 MHz | verified on hardware (register writes + `perf` + CoreMark) |
 | Patch 0999, DTS clock steps, `mr80x-oc` | built and run on hardware |
-| Ready image with patch 1001 (Releases) | **pending, see the release notes** |
-| Long-term stability at 1512 MHz | not tested |
+| Ready image with patch 1001 (Releases) | tested on hardware: the kernel sets 1392 and 1512 MHz, real clock confirmed with `perf` |
+| Stability at 1512 MHz | 10 min CoreMark + 5 min stress, 0 errors; one unexplained hang in an earlier try; one unit only |
 
 ### Credits
 
@@ -177,8 +180,11 @@ odczytany z tego, co raportuje Linux. CoreMark (EEMBC, 2 wątki).
 - Temperatura prawie się nie zmienia.
 - Stopnie 1104–1512 MHz przeszły krótki test obciążenia obu rdzeni z
   kontrolą sum, bez błędów.
-- **Długotrwała stabilność nie jest jeszcze potwierdzona.** Jeśli chcesz
-  zapasu, używaj 1392 MHz.
+- 1512 MHz: 10 min CoreMark (26 przebiegów, 0 błędów, 43–45 °C) i 5 min
+  `mr80x-oc test` przez jądro (0 błędów, 46 °C).
+- **Testowany tylko jeden egzemplarz.** W pierwszym teście obrazu jedno
+  przełączenie na 1512 MHz zawiesiło router; w kolejnych próbach to się nie
+  powtórzyło. Jeśli chcesz zapasu, używaj 1392 MHz.
 
 ### Opcja 1: wypróbuj bez kompilowania (gotowy obraz)
 
@@ -260,8 +266,8 @@ dopiero potem zamieniliśmy w łatkę.
 |---|---|
 | Sekwencja PLL i wszystkie zegary 1104–1512 MHz | sprawdzone na sprzęcie (zapis rejestrów + `perf` + CoreMark) |
 | Łatka 0999, stopnie zegara w DTS, `mr80x-oc` | zbudowane i uruchomione na sprzęcie |
-| Gotowy obraz z łatką 1001 (Releases) | **w przygotowaniu, patrz opis wydania** |
-| Długotrwała stabilność przy 1512 MHz | nie testowana |
+| Gotowy obraz z łatką 1001 (Releases) | sprawdzony na sprzęcie: jądro ustawia 1392 i 1512 MHz, realny zegar potwierdzony przez `perf` |
+| Stabilność przy 1512 MHz | 10 min CoreMark + 5 min obciążenia, 0 błędów; jedno niewyjaśnione zawieszenie we wcześniejszej próbie; jeden egzemplarz |
 
 ### Autorzy
 
