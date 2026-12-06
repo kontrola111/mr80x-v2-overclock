@@ -40,9 +40,10 @@ Linux reports. CoreMark (EEMBC, 2 threads, gcc 15.3 `-O2 -mcpu=cortex-a53`).
   verification and no errors.
 - 1512 MHz: 10 min of CoreMark (26 runs, 0 errors, 43–45 °C) and a 5 min
   `mr80x-oc test` through the kernel (0 errors, 46 °C).
-- **Tested on one unit only.** During the first test of the image, one
-  switch to 1512 MHz hung the router; it did not happen again in later
-  tries. If you want a safety margin, use 1392 MHz.
+- **Tested on one unit only.** 1512 MHz hung the router twice: once while
+  switching clocks in the first test of the image, and once under heavy
+  network load (iperf3 to the router itself). **Use 1392 MHz for a router in
+  service; treat 1512 MHz as a benchmark setting.**
 
 ### Option 1: try it without building (ready image)
 
@@ -125,7 +126,7 @@ cycle counter, and only then turned into the patch.
 | PLL sequence and all clocks 1104–1512 MHz | verified on hardware (register writes + `perf` + CoreMark) |
 | Patch 0999, DTS clock steps, `mr80x-oc` | built and run on hardware |
 | Ready image with patch 1001 (Releases) | tested on hardware: the kernel sets 1392 and 1512 MHz, real clock confirmed with `perf` |
-| Stability at 1512 MHz | 10 min CoreMark + 5 min stress, 0 errors; one unexplained hang in an earlier try; one unit only |
+| Stability at 1512 MHz | 10 min CoreMark + 5 min stress, 0 errors; but 2 hangs (clock switch, heavy network load); one unit only |
 
 ### Credits
 
@@ -186,9 +187,11 @@ odczytany z tego, co raportuje Linux. CoreMark (EEMBC, 2 wątki).
   kontrolą sum, bez błędów.
 - 1512 MHz: 10 min CoreMark (26 przebiegów, 0 błędów, 43–45 °C) i 5 min
   `mr80x-oc test` przez jądro (0 błędów, 46 °C).
-- **Testowany tylko jeden egzemplarz.** W pierwszym teście obrazu jedno
-  przełączenie na 1512 MHz zawiesiło router; w kolejnych próbach to się nie
-  powtórzyło. Jeśli chcesz zapasu, używaj 1392 MHz.
+- **Testowany tylko jeden egzemplarz.** Przy 1512 MHz router zawiesił się
+  dwa razy: raz przy przełączaniu zegara w pierwszym teście obrazu, raz pod
+  dużym obciążeniem sieciowym (iperf3 do samego routera). **Do routera w
+  codziennej pracy używaj 1392 MHz; 1512 MHz traktuj jako ustawienie do
+  benchmarków.**
 
 ### Opcja 1: wypróbuj bez kompilowania (gotowy obraz)
 
@@ -271,7 +274,7 @@ dopiero potem zamieniliśmy w łatkę.
 | Sekwencja PLL i wszystkie zegary 1104–1512 MHz | sprawdzone na sprzęcie (zapis rejestrów + `perf` + CoreMark) |
 | Łatka 0999, stopnie zegara w DTS, `mr80x-oc` | zbudowane i uruchomione na sprzęcie |
 | Gotowy obraz z łatką 1001 (Releases) | sprawdzony na sprzęcie: jądro ustawia 1392 i 1512 MHz, realny zegar potwierdzony przez `perf` |
-| Stabilność przy 1512 MHz | 10 min CoreMark + 5 min obciążenia, 0 błędów; jedno niewyjaśnione zawieszenie we wcześniejszej próbie; jeden egzemplarz |
+| Stabilność przy 1512 MHz | 10 min CoreMark + 5 min obciążenia, 0 błędów; ale 2 zawieszenia (przełączanie zegara, duży ruch sieciowy); jeden egzemplarz |
 
 ### Autorzy
 
