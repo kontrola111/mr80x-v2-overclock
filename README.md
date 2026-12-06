@@ -283,11 +283,11 @@ dopiero potem zamieniliśmy w łatkę.
 - **Sterowniki zegarów Qualcomm w jądrze Linux**: notifier APSS z IPQ53xx i
   sekwencja PLL Stromer Plus, które łatki wykorzystują dla IPQ50xx.
 - **kuncy7** ([openwrt-nss-edma](https://github.com/kuncy7/openwrt-nss-edma)):
-  **pierwszy znalazł i naprawił ten sam problem z PLL** (2026-12-03, na
-  GL-B3000): łatki 0973 (objazd CPU przez GPLL0) i 0975 (ponowne zestrojenie
-  PLL sekwencją Stromer Plus) w jego forku. Nasze 0999/1001 robią to samo dla
-  MR80X v2; doszliśmy do tego sami, a jego 0975 zauważyliśmy dopiero po
-  publikacji.
+  **ten sam problem z PLL został tam znaleziony i naprawiony wcześniej**
+  (2026-12-03, na GL-B3000): łatki 0973 (objazd CPU przez GPLL0) i 0975
+  (ponowne zestrojenie PLL sekwencją Stromer Plus). Nasze 0999/1001 robią to
+  samo dla MR80X v2; doszliśmy do tego sami, a łatkę 0975 zauważyliśmy
+  dopiero po publikacji.
 - **Gameplayer-1-8** ([openwrt_mrx80_v2](https://github.com/Gameplayer-1-8/openwrt_mrx80_v2)):
   wcześniejszy społecznościowy port MR80X v2, używany jako punkt odniesienia.
 - **EEMBC**: CoreMark.
